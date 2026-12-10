@@ -232,11 +232,6 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                         }
                     }
                     item {
-                        Text(
-                            "Learner management update • Parent PIN protection is the next step.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
                 }
             } else {
@@ -323,7 +318,6 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                 },
                 onSuccess = {
                     showParentPinDialog = false
-                    parentUnlocked = true
                     pendingParentAction?.invoke()
                     pendingParentAction = null
                 }
