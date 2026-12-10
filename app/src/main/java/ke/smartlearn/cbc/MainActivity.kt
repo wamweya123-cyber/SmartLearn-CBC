@@ -254,7 +254,9 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                 },
                 confirmButton = {
                     TextButton(enabled = name.isNotBlank(), onClick = {
-                        coroutineScope.launch {\n                            learnerDao.insert(LearnerEntity(name = name.trim(), grade = grade))\n                        }
+                        coroutineScope.launch {
+                            learnerDao.insert(LearnerEntity(name = name.trim(), grade = grade))
+                        }
                         showAddDialog = false
                     }) { Text(if (swahili) "Hifadhi" else "Save") }
                 },
