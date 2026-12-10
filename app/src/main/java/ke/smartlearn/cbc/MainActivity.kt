@@ -1,12 +1,19 @@
 package ke.smartlearn.cbc
 
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.room.Room
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -53,7 +60,14 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
     var showAddDialog by remember { mutableStateOf(false) }
     var learnerToEdit by remember { mutableStateOf<LearnerEntity?>(null) }
     var learnerToDelete by remember { mutableStateOf<LearnerEntity?>(null) }
-    var showParentInfo by remember { mutableStateOf(false) }
+    var showParentPinDialog by remember { mutableStateOf(false) }
+    var parentUnlocked by remember { mutableStateOf(false) }
+    var pendingParentAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+    val context = LocalContext.current
+    fun requestParentAccess(action: () -> Unit = {}) {
+        pendingParentAction = action
+        showParentPinDialog = true
+    }
     var swahili by remember { mutableStateOf(false) }
 
     MaterialTheme(
@@ -84,7 +98,13 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                 )
             }
         ) { padding ->
-            if (selectedLearner == null) {
+            if (parentUnlocked) {
+                ParentDashboard(
+                    learners = learners,
+                    swahili = swahili,
+                    onBack = { parentUnlocked = false }
+                )
+            } else if (selectedLearner == null) {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(padding),
                     contentPadding = PaddingValues(16.dp),
@@ -119,7 +139,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.weight(1f)
                             )
-                            FilledTonalButton(onClick = { showAddDialog = true }) {
+                            FilledTonalButton(onClick = { requestParentAccess { showAddDialog = true } }) {
                                 Icon(Icons.Default.Add, contentDescription = null)
                                 Spacer(Modifier.width(4.dp))
                                 Text(if (swahili) "Ongeza" else "Add")
@@ -174,10 +194,10 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                     }
-                                    IconButton(onClick = { learnerToEdit = learner }) {
+                                    IconButton(onClick = { requestParentAccess { learnerToEdit = learner } }) {
                                         Icon(Icons.Default.Edit, contentDescription = "Edit learner")
                                     }
-                                    IconButton(onClick = { learnerToDelete = learner }) {
+                                    IconButton(onClick = { requestParentAccess { learnerToDelete = learner } }) {
                                         Icon(Icons.Default.Delete, contentDescription = "Delete learner",
                                             tint = MaterialTheme.colorScheme.error)
                                     }
@@ -192,7 +212,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                             fontWeight = FontWeight.Bold
                         )
                         Card(
-                            modifier = Modifier.fillMaxWidth().clickable { showParentInfo = true },
+                            modifier = Modifier.fillMaxWidth().clickable { requestParentAccess { parentUnlocked = true } },
                             shape = RoundedCornerShape(18.dp)
                         ) {
                             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -295,22 +315,170 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
             )
         }
 
-        if (showParentInfo) {
-            AlertDialog(
-                onDismissRequest = { showParentInfo = false },
-                title = { Text("Parent area – coming next") },
-                text = {
-                    Text(
-                        "The parent dashboard and secure PIN have not been implemented yet. " +
-                            "This preview does not collect or store a PIN."
-                    )
+        if (showParentPinDialog) {
+            ParentPinDialog(
+                onDismiss = {
+                    showParentPinDialog = false
+                    pendingParentAction = null
                 },
-                confirmButton = {
-                    TextButton(onClick = { showParentInfo = false }) { Text("OK") }
+                onSuccess = {
+                    showParentPinDialog = false
+                    parentUnlocked = true
+                    pendingParentAction?.invoke()
+                    pendingParentAction = null
                 }
             )
         }
     }
+}
+
+@Composable
+private fun ParentDashboard(
+    learners: List<LearnerEntity>,
+    swahili: Boolean,
+    onBack: () -> Unit
+) {
+    Column(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        TextButton(onClick = onBack) { Text(if (swahili) "Funga dashibodi" else "Lock parent dashboard") }
+        Text(
+            if (swahili) "Dashibodi ya mzazi" else "Parent dashboard",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Card(shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                Text(if (swahili) "Jumla ya wanafunzi" else "Total learners",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(learners.size.toString(), style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(if (swahili) "Wasifu wa wanafunzi" else "Learner profiles",
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        if (learners.isEmpty()) {
+            Text(if (swahili) "Hakuna wasifu uliohifadhiwa." else "No learner profiles have been saved.")
+        } else {
+            learners.forEach { learner ->
+                Card(shape = RoundedCornerShape(14.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Person, null, tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text(learner.name, fontWeight = FontWeight.SemiBold)
+                            Text("Grade ${learner.grade}",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+        Text(if (swahili) "Maendeleo ya masomo" else "Learning progress",
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Card(shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(if (swahili) "Bado hakuna matokeo ya majaribio." else "No test results yet.",
+                    fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (swahili) "Ufuatiliaji wa alama utaongezwa katika hatua ya majaribio."
+                    else "Assessment scores and topic progress will appear here after Stage 4 adds tests.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        Text(
+            if (swahili) "Maktaba ya masomo ya nje ya mtandao itaongezwa katika hatua ya 5."
+            else "Offline lesson downloads will be added in Stage 5.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun ParentPinDialog(
+    onDismiss: () -> Unit,
+    onSuccess: () -> Unit
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val isSetup = !ParentPinManager.hasPin(context)
+    var pin by remember { mutableStateOf("") }
+    var confirmation by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(if (isSetup) "Create parent PIN" else "Parent verification")
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    if (isSetup) "Create a 4–8 digit PIN to protect parent controls. Do not share it with learners."
+                    else "Enter your parent PIN to continue."
+                )
+                OutlinedTextField(
+                    value = pin,
+                    onValueChange = { if (it.length <= 8 && it.all(Char::isDigit)) pin = it; error = null },
+                    label = { Text(if (isSetup) "New PIN" else "Parent PIN") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+                )
+                if (isSetup) {
+                    OutlinedTextField(
+                        value = confirmation,
+                        onValueChange = { if (it.length <= 8 && it.all(Char::isDigit)) confirmation = it; error = null },
+                        label = { Text("Confirm PIN") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+                    )
+                }
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = !busy && pin.isNotEmpty(),
+                onClick = {
+                    if (pin.length !in 4..8) {
+                        error = "PIN must contain 4 to 8 digits."
+                    } else if (isSetup && pin != confirmation) {
+                        error = "The PIN entries do not match."
+                    } else {
+                        busy = true
+                        scope.launch {
+                            val accepted = withContext(Dispatchers.IO) {
+                                try {
+                                    if (isSetup) {
+                                        ParentPinManager.setPin(context, pin)
+                                        true
+                                    } else {
+                                        ParentPinManager.verifyPin(context, pin)
+                                    }
+                                } catch (_: Exception) {
+                                    false
+                                }
+                            }
+                            busy = false
+                            if (accepted) onSuccess()
+                            else error = if (isSetup) "Could not save the PIN. Please try again."
+                                else "Incorrect PIN. Please try again."
+                        }
+                    }
+                }
+            ) { Text(if (busy) "Please wait…" else if (isSetup) "Create PIN" else "Unlock") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    )
 }
 
 @Composable
