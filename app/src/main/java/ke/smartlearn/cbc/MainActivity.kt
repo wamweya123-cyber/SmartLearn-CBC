@@ -17,7 +17,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
@@ -49,6 +51,8 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
     val coroutineScope = rememberCoroutineScope()
     var selectedLearner by remember { mutableStateOf<LearnerEntity?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
+    var learnerToEdit by remember { mutableStateOf<LearnerEntity?>(null) }
+    var learnerToDelete by remember { mutableStateOf<LearnerEntity?>(null) }
     var showParentInfo by remember { mutableStateOf(false) }
     var swahili by remember { mutableStateOf(false) }
 
@@ -139,33 +143,44 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                                     )
                                     Text(
                                         if (swahili) "Ongeza wasifu wa mtoto ili kuanza."
-                                        else "Add a child profile to get started.",
+                                        else "Add a learner profile to get started.",
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
                         }
                     } else {
-                        items(learners) { learner ->
-                            Card(
-                                modifier = Modifier.fillMaxWidth()
-                                    .clickable { selectedLearner = learner },
-                                shape = RoundedCornerShape(18.dp)
-                            ) {
-                                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Box(
-                                        Modifier.size(46.dp).background(
-                                            MaterialTheme.colorScheme.secondaryContainer, CircleShape
-                                        ),
-                                        contentAlignment = Alignment.Center
-                                    ) { Icon(Icons.Default.Person, null) }
-                                    Spacer(Modifier.width(12.dp))
-                                    Column(Modifier.weight(1f)) {
-                                        Text(learner.name, fontWeight = FontWeight.Bold)
-                                        Text("Grade ${learner.grade}",
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        items(learners, key = { it.id }) { learner ->
+                            Card(shape = RoundedCornerShape(18.dp)) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        Modifier.weight(1f).clickable { selectedLearner = learner }
+                                            .padding(vertical = 6.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Box(
+                                            Modifier.size(46.dp).background(
+                                                MaterialTheme.colorScheme.secondaryContainer, CircleShape
+                                            ),
+                                            contentAlignment = Alignment.Center
+                                        ) { Icon(Icons.Default.Person, contentDescription = null) }
+                                        Spacer(Modifier.width(12.dp))
+                                        Column(Modifier.weight(1f)) {
+                                            Text(learner.name, fontWeight = FontWeight.Bold)
+                                            Text("Grade ${learner.grade}",
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
                                     }
-                                    Text("›", fontSize = 28.sp, color = MaterialTheme.colorScheme.primary)
+                                    IconButton(onClick = { learnerToEdit = learner }) {
+                                        Icon(Icons.Default.Edit, contentDescription = "Edit learner")
+                                    }
+                                    IconButton(onClick = { learnerToDelete = learner }) {
+                                        Icon(Icons.Default.Delete, contentDescription = "Delete learner",
+                                            tint = MaterialTheme.colorScheme.error)
+                                    }
                                 }
                             }
                         }
@@ -198,7 +213,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                     }
                     item {
                         Text(
-                            "Foundation preview • Lessons, tests and offline downloads are planned next.",
+                            "Learner management update • Parent PIN protection is the next step.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -227,41 +242,55 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
         }
 
         if (showAddDialog) {
-            var name by remember { mutableStateOf("") }
-            var grade by remember { mutableIntStateOf(1) }
-            AlertDialog(
-                onDismissRequest = { showAddDialog = false },
-                title = { Text(if (swahili) "Ongeza mwanafunzi" else "Add learner") },
-                text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedTextField(
-                            value = name,
-                            onValueChange = { name = it },
-                            label = { Text(if (swahili) "Jina au jina la utani" else "Name or nickname") },
-                            singleLine = true
-                        )
-                        Text(if (swahili) "Chagua darasa" else "Choose grade")
-                        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                            (1..6).forEach { g ->
-                                FilterChip(
-                                    selected = grade == g,
-                                    onClick = { grade = g },
-                                    label = { Text("$g") }
-                                )
-                            }
-                        }
+            LearnerEditorDialog(
+                title = if (swahili) "Ongeza mwanafunzi" else "Add learner",
+                initialName = "",
+                initialGrade = 1,
+                confirmText = if (swahili) "Hifadhi" else "Save",
+                onDismiss = { showAddDialog = false },
+                onSave = { name, grade ->
+                    coroutineScope.launch { learnerDao.insert(LearnerEntity(name = name, grade = grade)) }
+                    showAddDialog = false
+                }
+            )
+        }
+
+        learnerToEdit?.let { learner ->
+            LearnerEditorDialog(
+                title = if (swahili) "Hariri wasifu" else "Edit learner",
+                initialName = learner.name,
+                initialGrade = learner.grade,
+                confirmText = if (swahili) "Hifadhi mabadiliko" else "Save changes",
+                onDismiss = { learnerToEdit = null },
+                onSave = { name, grade ->
+                    coroutineScope.launch {
+                        learnerDao.update(learner.copy(name = name, grade = grade))
                     }
+                    learnerToEdit = null
+                }
+            )
+        }
+
+        learnerToDelete?.let { learner ->
+            AlertDialog(
+                onDismissRequest = { learnerToDelete = null },
+                title = { Text(if (swahili) "Futa wasifu?" else "Delete learner?") },
+                text = {
+                    Text(
+                        if (swahili) "Je, una uhakika unataka kufuta wasifu wa ${learner.name}?"
+                        else "Are you sure you want to delete ${learner.name}'s profile? This cannot be undone."
+                    )
                 },
                 confirmButton = {
-                    TextButton(enabled = name.isNotBlank(), onClick = {
-                        coroutineScope.launch {
-                            learnerDao.insert(LearnerEntity(name = name.trim(), grade = grade))
-                        }
-                        showAddDialog = false
-                    }) { Text(if (swahili) "Hifadhi" else "Save") }
+                    TextButton(onClick = {
+                        coroutineScope.launch { learnerDao.delete(learner) }
+                        learnerToDelete = null
+                    }) { Text(if (swahili) "Futa" else "Delete", color = MaterialTheme.colorScheme.error) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showAddDialog = false }) { Text("Cancel") }
+                    TextButton(onClick = { learnerToDelete = null }) {
+                        Text(if (swahili) "Ghairi" else "Cancel")
+                    }
                 }
             )
         }
@@ -282,6 +311,49 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
             )
         }
     }
+}
+
+@Composable
+private fun LearnerEditorDialog(
+    title: String,
+    initialName: String,
+    initialGrade: Int,
+    confirmText: String,
+    onDismiss: () -> Unit,
+    onSave: (String, Int) -> Unit
+) {
+    var name by remember(initialName) { mutableStateOf(initialName) }
+    var grade by remember(initialGrade) { mutableIntStateOf(initialGrade) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Name or nickname") },
+                    singleLine = true
+                )
+                Text("Choose grade")
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    (1..6).forEach { g ->
+                        FilterChip(
+                            selected = grade == g,
+                            onClick = { grade = g },
+                            label = { Text("$g") }
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = name.isNotBlank(), onClick = { onSave(name.trim(), grade) }) {
+                Text(confirmText)
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+    )
 }
 
 @Composable
