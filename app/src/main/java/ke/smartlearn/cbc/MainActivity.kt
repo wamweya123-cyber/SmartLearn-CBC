@@ -3,6 +3,10 @@ package ke.smartlearn.cbc
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.room.Room
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,12 +30,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private data class Learner(val name: String, val grade: Int)
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { SmartLearnApp() }
+        val database = Room.databaseBuilder(\n            applicationContext,\n            SmartLearnDatabase::class.java,\n            "smartlearn-local.db"\n        ).build()\n        setContent { SmartLearnApp(database.learnerDao()) }
     }
 }
 
@@ -246,7 +248,7 @@ private fun SmartLearnApp() {
                 },
                 confirmButton = {
                     TextButton(enabled = name.isNotBlank(), onClick = {
-                        learners.add(Learner(name.trim(), grade))
+                        coroutineScope.launch {\n                            learnerDao.insert(LearnerEntity(name = name.trim(), grade = grade))\n                        }
                         showAddDialog = false
                     }) { Text(if (swahili) "Hifadhi" else "Save") }
                 },
