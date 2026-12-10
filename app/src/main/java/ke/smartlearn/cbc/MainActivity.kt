@@ -33,15 +33,20 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val database = Room.databaseBuilder(\n            applicationContext,\n            SmartLearnDatabase::class.java,\n            "smartlearn-local.db"\n        ).build()\n        setContent { SmartLearnApp(database.learnerDao()) }
+        val database = Room.databaseBuilder(
+            applicationContext,
+            SmartLearnDatabase::class.java,
+            "smartlearn-local.db"
+        ).build()\n        setContent { SmartLearnApp(database.learnerDao()) }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SmartLearnApp() {
-    val learners = remember { mutableStateListOf<Learner>() }
-    var selectedLearner by remember { mutableStateOf<Learner?>(null) }
+private fun SmartLearnApp(learnerDao: LearnerDao) {
+    val learners by learnerDao.observeAll().collectAsState(initial = emptyList())
+    val coroutineScope = rememberCoroutineScope()
+    var selectedLearner by remember { mutableStateOf<LearnerEntity?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
     var showParentInfo by remember { mutableStateOf(false) }
     var swahili by remember { mutableStateOf(false) }
