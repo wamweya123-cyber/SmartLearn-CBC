@@ -13,8 +13,8 @@ android {
         applicationId = "ke.smartlearn.cbc"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1-local-profiles"
+        versionCode = 3
+        versionName = "1.2-learner-management"
     }
 
     buildFeatures { compose = true }
