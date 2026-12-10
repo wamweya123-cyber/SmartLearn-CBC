@@ -2,10 +2,12 @@ package ke.smartlearn.cbc
 
 import androidx.room.Dao
 import androidx.room.Database
+import androidx.room.Delete
 import androidx.room.Entity
+import androidx.room.Insert
 import androidx.room.PrimaryKey
 import androidx.room.Query
-import androidx.room.Insert
+import androidx.room.Update
 import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
 
@@ -23,6 +25,12 @@ interface LearnerDao {
 
     @Insert
     suspend fun insert(learner: LearnerEntity)
+
+    @Update
+    suspend fun update(learner: LearnerEntity)
+
+    @Delete
+    suspend fun delete(learner: LearnerEntity)
 }
 
 @Database(entities = [LearnerEntity::class], version = 1, exportSchema = false)
