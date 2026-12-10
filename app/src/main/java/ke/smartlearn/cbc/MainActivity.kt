@@ -37,7 +37,8 @@ class MainActivity : ComponentActivity() {
             applicationContext,
             SmartLearnDatabase::class.java,
             "smartlearn-local.db"
-        ).build()\n        setContent { SmartLearnApp(database.learnerDao()) }
+        ).build()
+        setContent { SmartLearnApp(database.learnerDao()) }
     }
 }
 
