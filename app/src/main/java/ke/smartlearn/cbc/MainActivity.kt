@@ -120,6 +120,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                 ParentDashboard(
                     learners = learners,
                     swahili = swahili,
+                    contentPadding = padding,
                     onBack = { parentUnlocked = false }
                 )
             } else if (selectedLearner == null) {
@@ -581,10 +582,11 @@ private fun LearningAreaScreen(
     grade: Int,
     area: LearningArea,
     swahili: Boolean,
+    contentPadding: PaddingValues,
     onBack: () -> Unit
 ) {
     Column(
-        Modifier.fillMaxSize().padding(16.dp),
+        Modifier.fillMaxSize().padding(contentPadding).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text(if (swahili) area.nameSw else area.nameEn,
