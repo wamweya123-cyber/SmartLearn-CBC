@@ -32,6 +32,14 @@ internal object AdditionalCurriculumLessons {
             Seed("Sanaa ya jamii na utamaduni","Sanaa ya jamii na utamaduni"),
             Seed("Kupanga na kuwasilisha kazi ya ubunifu","Kupanga na kuwasilisha kazi ya ubunifu")
         ),
+        "mathematical-activities" to listOf(
+            Seed("Sorting, matching and counting objects","Kupanga, kulinganisha na kuhesabu vitu"),
+            Seed("Addition and subtraction","Kujumlisha na kutoa"),
+            Seed("Number patterns and simple shapes","Mifumo ya nambari na maumbo rahisi"),
+            Seed("Nambari na thamani ya nafasi","Nambari na thamani ya nafasi"),
+            Seed("Sehemu na vipimo","Sehemu na vipimo"),
+            Seed("Matatizo ya hesabu za kila siku","Matatizo ya hesabu za kila siku")
+        ),
         "mathematics" to listOf(
             Seed("Nambari na thamani ya nafasi","Nambari na thamani ya nafasi"),
             Seed("Kujumlisha na kutoa kwa hatua","Kujumlisha na kutoa kwa hatua"),
@@ -106,6 +114,22 @@ internal object AdditionalCurriculumLessons {
         )
     )
 
+    private val englishTitles = mapOf(
+        "kiswahili" to listOf("Greetings and introductions", "Naming words", "Building correct sentences", "Nouns and verbs", "Reading comprehension", "Writing an organised composition"),
+        "environmental-activities" to listOf("Living and non-living things", "Personal and environmental hygiene", "Water and its uses", "Weather and clothing", "Caring for the environment", "Climate change and community action"),
+        "creative-activities" to listOf("Lines, shapes and colours", "Rhythm and songs", "Creating with available materials", "Design and balance in art", "Art, community and culture", "Planning and presenting creative work"),
+        "mathematical-activities" to listOf("Sorting, matching and counting objects", "Addition and subtraction", "Number patterns and simple shapes", "Place value", "Fractions and measurement", "Solving everyday number problems"),
+        "mathematics" to listOf("Whole numbers and place value", "Addition and subtraction strategies", "Multiplication and division", "Fractions and decimals", "Measurement and shapes", "Ratios and percentages"),
+        "science-technology" to listOf("Materials and their properties", "Plants and animals in the environment", "Water, air and weather", "Body systems and health", "Forces and energy", "Electricity and safe technology use"),
+        "agriculture" to listOf("What plants need", "Caring for a garden", "Soil and water", "Soil fertility", "Keeping animals responsibly", "Harvesting, nutrition and food storage"),
+        "social-studies" to listOf("Family and community", "School and community roles", "Our environment and places", "Maps and symbols", "Resources and economic activities", "Citizenship, rights and responsibilities"),
+        "creative-arts" to listOf("Elements of visual art", "Rhythm and movement", "Drawing and making objects", "Design, colour and texture", "Music and performance", "Performing arts and communication"),
+        "cre" to listOf("Love and sharing", "Caring for neighbours", "Honesty in daily life", "Forgiveness and doing good", "Caring for creation", "Service and responsibility"),
+        "ire" to listOf("Kindness and respect", "Cleanliness and gratitude", "Helping others with compassion", "Truthfulness and trust", "Caring for people in need", "Responsibility in the community"),
+        "hre" to listOf("Truth and goodness", "Respect for living things", "Compassion and generosity", "Self-control and truthfulness", "Living without causing harm", "Duty and service to the community"),
+        "indigenous-language" to listOf("Greetings in a community language", "Everyday words", "Names and simple descriptions", "Sentences and conversations", "Expressions and proverbs", "Stories and language heritage")
+    )
+
     fun forArea(grade: Int, areaId: String): List<CurriculumLesson> {
         if (grade !in 1..6) return emptyList()
         val seed = topics[areaId]?.get(grade - 1) ?: return emptyList()
@@ -113,6 +137,8 @@ internal object AdditionalCurriculumLessons {
             "kiswahili" -> "Kiswahili"
             "environmental-activities" -> "Environmental Activities"
             "creative-activities" -> "Creative Activities"
+            "mathematical-activities" -> "Mathematical Activities"
+            "mathematical-activities" -> "Mathematical Activities"
             "mathematics" -> "Mathematics"
             "science-technology" -> "Science and Technology"
             "agriculture" -> "Agriculture and Nutrition"
@@ -127,7 +153,7 @@ internal object AdditionalCurriculumLessons {
             "kiswahili" -> "Lugha hutuwezesha kusikiliza, kuzungumza, kusoma na kuandika. Jifunze msamiati mpya, tumia maneno katika sentensi na uzungumze kwa heshima. Soma kwa makini ili kuelewa ujumbe."
             "environmental-activities" -> "Mazingira yanajumuisha watu, mimea, wanyama, maji, hewa na vitu vinavyotuzunguka. Kuchunguza mazingira hutusaidia kuelewa uhusiano wa viumbe na namna ya kutunza afya na rasilimali."
             "creative-activities" -> "Ubunifu hutuwezesha kueleza mawazo kwa kutumia sanaa, muziki, mwendo na vifaa vinavyopatikana. Panga kazi yako, chagua vifaa salama, jaribu mbinu tofauti na heshimu kazi za wengine."
-            "mathematics" -> "Hisabati hutusaidia kutatua matatizo ya kila siku. Soma swali kwa makini, tambua taarifa muhimu, chagua njia inayofaa na uangalie kama jibu lako lina mantiki. Tumia michoro au vitu halisi inapohitajika."
+            "mathematical-activities", "mathematics" -> "Hisabati hutusaidia kutatua matatizo ya kila siku. Soma swali kwa makini, tambua taarifa muhimu, chagua njia inayofaa na uangalie kama jibu lako lina mantiki. Tumia michoro au vitu halisi inapohitajika."
             "science-technology" -> "Sayansi hutumia uchunguzi, maswali na ushahidi kuelewa ulimwengu. Angalia jambo, uliza swali, pendekeza maelezo na rekodi unachogundua. Tumia vifaa kwa usalama na kwa mwongozo wa mwalimu."
             "agriculture" -> "Kilimo kinahusisha uzalishaji wa mimea na utunzaji wa wanyama kwa njia inayowajibika. Afya ya udongo, maji safi, usafi, lishe na uhifadhi mzuri husaidia familia na jamii."
             "social-studies" -> "Maarifa ya jamii hutusaidia kuelewa watu, mahali, historia, rasilimali na wajibu wetu. Heshimu tofauti za watu, tumia ushahidi unapojifunza kuhusu mahali na shiriki katika kuboresha jamii."
@@ -141,7 +167,7 @@ internal object AdditionalCurriculumLessons {
             "kiswahili" -> "Soma sentensi kwa sauti, eleza maana yake, kisha tumia neno jipya katika sentensi yako."
             "environmental-activities" -> "Kupanda mti, kutunza maji na kuweka taka mahali panapofaa ni njia za kutunza mazingira."
             "creative-activities", "creative-arts" -> "Mchoro, wimbo au igizo fupi vinaweza kuwasilisha ujumbe wa kutunza mazingira."
-            "mathematics" -> "Unaponunua vitu, unaweza kutumia kujumlisha kupata jumla na kutoa kupata chenji."
+            "mathematical-activities", "mathematics" -> "Unaponunua vitu, unaweza kutumia kujumlisha kupata jumla na kutoa kupata chenji."
             "science-technology" -> "Ukichunguza mmea kwa siku kadhaa, unaweza kurekodi mabadiliko ya urefu na idadi ya majani."
             "agriculture" -> "Mmea huhitaji maji, mwanga, hewa na udongo unaofaa ili ukue vizuri."
             "social-studies" -> "Ramani hutumia alama kuonyesha mahali kama shule, barabara, mito na hospitali."
@@ -154,7 +180,7 @@ internal object AdditionalCurriculumLessons {
             "kiswahili" -> "Andika sentensi tatu ukitumia msamiati unaohusiana na mada hii. Zisome kwa sauti na uhakiki tahajia."
             "environmental-activities" -> "Chunguza mazingira yako. Andika mambo matatu uliyoona na pendekeza hatua mbili za kuyatunza."
             "creative-activities", "creative-arts" -> "Tengeneza kazi fupi ya ubunifu kuhusu mada hii kwa kutumia vifaa salama vinavyopatikana. Eleza ujumbe wake."
-            "mathematics" -> "Tengeneza swali moja la maisha ya kila siku linalohusiana na mada hii. Litatue na uonyeshe hatua zako."
+            "mathematical-activities", "mathematics" -> "Tengeneza swali moja la maisha ya kila siku linalohusiana na mada hii. Litatue na uonyeshe hatua zako."
             "science-technology" -> "Andika swali moja la uchunguzi kuhusu mada hii. Eleza utakachochunguza na jinsi utakavyorekodi matokeo kwa usalama."
             "agriculture" -> "Chunguza bustani au shamba lililo karibu nawe. Tambua jambo moja linalofanywa vizuri na pendekeza uboreshaji mmoja."
             "social-studies" -> "Taja mifano miwili kutoka jamii yako inayohusiana na mada hii. Eleza kwa nini ni muhimu."
@@ -163,8 +189,7 @@ internal object AdditionalCurriculumLessons {
             "hre" -> "Taja tendo moja la huruma au kutodhuru unaloweza kufanya nyumbani au shuleni."
             else -> "Jifunze salamu, msemo au hadithi fupi kutoka kwa mzungumzaji wa lugha unayochagua. Andika maana yake."
         }
-        val titleEn = if (areaId == "kiswahili" || areaId == "indigenous-language" ||
-            areaId == "cre" || areaId == "ire" || areaId == "hre") seed.en else seed.en
+        val titleEn = englishTitles[areaId]?.get(grade - 1) ?: seed.en
         return listOf(
             CurriculumLesson(
                 id = "g" + grade + "-" + areaId + "-starter",
