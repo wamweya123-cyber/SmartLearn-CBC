@@ -605,8 +605,8 @@ private fun LearnerLearningHome(
         FeatureCard(
             Icons.Default.School,
             if (swahili) "Majaribio ya Mada" else "Topic Tests",
-            if (swahili) "Mazoezi yatafunguliwa baada ya masomo kuongezwa."
-            else "Practice tests will appear after lesson content is added."
+            if (swahili) "Maswali mafupi ya kujipima yanapatikana mwishoni mwa kila somo."
+            else "Short knowledge checks are available at the end of each lesson."
         )
         FeatureCard(
             Icons.Default.Download,
