@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
@@ -80,6 +81,21 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
         Scaffold(
             topBar = {
                 TopAppBar(
+                    navigationIcon = {
+                        if (parentUnlocked || selectedLearner != null) {
+                            IconButton(
+                                onClick = {
+                                    if (parentUnlocked) parentUnlocked = false
+                                    else selectedLearner = null
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = if (swahili) "Rudi nyuma" else "Back"
+                                )
+                            }
+                        }
+                    },
                     title = {
                         Column {
                             Text("SmartLearn CBC", fontWeight = FontWeight.Bold)
