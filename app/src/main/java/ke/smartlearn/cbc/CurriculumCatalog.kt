@@ -43,7 +43,11 @@ data class LearningArea(
                     area("cre", "Christian Religious Education (choice)", "Elimu ya Dini ya Kikristo (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
                     area("ire", "Islamic Religious Education (choice)", "Elimu ya Dini ya Kiislamu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
                     area("hre", "Hindu Religious Education (choice)", "Elimu ya Dini ya Kihindu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
-                    area("indigenous-language", "Indigenous Language (enrichment)", "Lugha ya Asili (nyongeza)", "Optional language enrichment where offered", "Nyongeza ya lugha inapopatikana")
+                    area("indigenous-language", "Indigenous Language (enrichment)", "Lugha ya Asili (nyongeza)", "Optional language enrichment where offered", "Nyongeza ya lugha inapopatikana"),
+                    area("arabic", "Arabic (optional)", "Kiarabu (hiari)", "Optional foreign language where offered by the school", "Lugha ya kigeni ya hiari inapofundishwa shuleni"),
+                    area("mandarin", "Mandarin Chinese (optional)", "Kichina cha Mandarin (hiari)", "Optional foreign language where offered by the school", "Lugha ya kigeni ya hiari inapofundishwa shuleni"),
+                    area("french", "French (optional)", "Kifaransa (hiari)", "Optional foreign language where offered by the school", "Lugha ya kigeni ya hiari inapofundishwa shuleni"),
+                    area("german", "German (optional)", "Kijerumani (hiari)", "Optional foreign language where offered by the school", "Lugha ya kigeni ya hiari inapofundishwa shuleni")
                 )
             }
         }
