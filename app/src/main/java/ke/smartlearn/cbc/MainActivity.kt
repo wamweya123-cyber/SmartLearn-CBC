@@ -58,6 +58,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
     val learners by learnerDao.observeAll().collectAsState(initial = emptyList())
     val coroutineScope = rememberCoroutineScope()
     var selectedLearner by remember { mutableStateOf<LearnerEntity?>(null) }
+    var selectedLearningArea by remember { mutableStateOf<LearningArea?>(null) }
     var showAddDialog by remember { mutableStateOf(false) }
     var learnerToEdit by remember { mutableStateOf<LearnerEntity?>(null) }
     var learnerToDelete by remember { mutableStateOf<LearnerEntity?>(null) }
@@ -86,6 +87,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                             IconButton(
                                 onClick = {
                                     if (parentUnlocked) parentUnlocked = false
+                                    else if (selectedLearningArea != null) selectedLearningArea = null
                                     else selectedLearner = null
                                 }
                             ) {
@@ -252,21 +254,19 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                 }
             } else {
                 val learner = selectedLearner!!
-                Column(
-                    Modifier.fillMaxSize().padding(padding).padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    TextButton(onClick = { selectedLearner = null }) { Text("← Back to learners") }
-                    Text(learner.name, style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold)
-                    Text("Grade ${learner.grade}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FeatureCard(Icons.Default.Book, "Learning areas", "Browse this grade's curriculum topics")
-                    FeatureCard(Icons.Default.School, "Topic tests", "Practice questions after each topic")
-                    FeatureCard(Icons.Default.Download, "Offline library",
-                        "Downloaded lessons will be available without internet")
-                    Text(
-                        "Your learning library is being prepared. This foundation build currently demonstrates profile selection.",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                if (selectedLearningArea == null) {
+                    LearnerLearningHome(
+                        learner = learner,
+                        swahili = swahili,
+                        onOpenLearningAreas = { selectedLearningArea = LearningArea.catalogForGrade(learner.grade).firstOrNull() },
+                        onOpenArea = { selectedLearningArea = it }
+                    )
+                } else {
+                    LearningAreaScreen(
+                        grade = learner.grade,
+                        area = selectedLearningArea!!,
+                        swahili = swahili,
+                        onBack = { selectedLearningArea = null }
                     )
                 }
             }
@@ -533,14 +533,99 @@ private fun LearnerEditorDialog(
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )
 }
+ 
+@Composable
+private fun LearnerLearningHome(
+    learner: LearnerEntity,
+    swahili: Boolean,
+    onOpenLearningAreas: () -> Unit,
+    onOpenArea: (LearningArea) -> Unit
+) {
+    val areas = LearningArea.catalogForGrade(learner.grade)
+    Column(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(learner.name, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+        Text("${if (swahili) "Darasa" else "Grade"} ${learner.grade}",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (swahili) "Maeneo ya Kujifunza" else "Learning Areas",
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        areas.forEach { area ->
+            FeatureCard(
+                icon = Icons.Default.Book,
+                title = if (swahili) area.nameSw else area.nameEn,
+                subtitle = if (swahili) area.descriptionSw else area.descriptionEn,
+                onClick = { onOpenArea(area) }
+            )
+        }
+        FeatureCard(
+            Icons.Default.School,
+            if (swahili) "Majaribio ya Mada" else "Topic Tests",
+            if (swahili) "Mazoezi yatafunguliwa baada ya masomo kuongezwa."
+            else "Practice tests will appear after lesson content is added."
+        )
+        FeatureCard(
+            Icons.Default.Download,
+            if (swahili) "Maktaba ya Nje ya Mtandao" else "Offline Library",
+            if (swahili) "Masomo yaliyopakuliwa yatapatikana bila intaneti."
+            else "Downloaded lessons will be available without internet."
+        )
+    }
+}
+
+@Composable
+private fun LearningAreaScreen(
+    grade: Int,
+    area: LearningArea,
+    swahili: Boolean,
+    onBack: () -> Unit
+) {
+    Column(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Text(if (swahili) area.nameSw else area.nameEn,
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("${if (swahili) "Darasa" else "Grade"} $grade",
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Card(shape = RoundedCornerShape(18.dp)) {
+            Column(Modifier.fillMaxWidth().padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(if (swahili) "Mtaala wa KICD" else "KICD curriculum",
+                    fontWeight = FontWeight.Bold)
+                Text(
+                    if (swahili)
+                        "Eneo hili limeorodheshwa kulingana na muundo wa mtaala wa darasa hili. Mada na masomo yataongezwa kwa kufuata muundo rasmi wa KICD."
+                    else
+                        "This learning area is listed for this grade. Topics and lessons will be added using the corresponding official KICD curriculum design.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        Text(if (swahili) "Masomo" else "Lessons",
+            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(
+            if (swahili) "Maudhui ya masomo yanatayarishwa kwa hatua inayofuata ya ujenzi wa mtaala."
+            else "Lesson content is being prepared against the official grade-specific curriculum design.",
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        OutlinedButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+            Spacer(Modifier.width(6.dp))
+            Text(if (swahili) "Maeneo ya kujifunza" else "Learning areas")
+        }
+    }
+}
 
 @Composable
 private fun FeatureCard(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
-    subtitle: String
+    subtitle: String,
+    onClick: () -> Unit = {}
 ) {
-    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
             Spacer(Modifier.width(12.dp))
