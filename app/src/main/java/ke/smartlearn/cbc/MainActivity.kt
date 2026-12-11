@@ -585,8 +585,18 @@ private fun LearningAreaScreen(
     contentPadding: PaddingValues,
     onBack: () -> Unit
 ) {
+    val preparedLessons = CurriculumLessons.forArea(grade, area.id)
     if (grade == 1 && area.id == "mathematical-activities") {
         GradeOneMathLearningScreen(
+            swahili = swahili,
+            contentPadding = contentPadding,
+            onBack = onBack
+        )
+    } else if (preparedLessons.isNotEmpty()) {
+        CurriculumLearningScreen(
+            grade = grade,
+            areaTitle = if (swahili) area.nameSw else area.nameEn,
+            lessons = preparedLessons,
             swahili = swahili,
             contentPadding = contentPadding,
             onBack = onBack
