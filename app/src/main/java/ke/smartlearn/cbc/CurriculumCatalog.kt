@@ -23,13 +23,13 @@ data class LearningArea(
                 listOf(
                     area("english", "English", "Kiingereza", "Language and communication", "Lugha na mawasiliano"),
                     area("kiswahili", "Kiswahili", "Kiswahili", "Language and communication", "Lugha na mawasiliano"),
-                    area("mathematical-activities", "Mathematical Activities", "Shughuli za Hisabati", "Foundational numeracy and problem solving", "Stadi za msingi za nambari na utatuzi wa matatizo"),
-                    area("environmental-activities", "Environmental Activities", "Shughuli za Mazingira", "People and the environment", "Watu na mazingira"),
+                    area("mathematical-activities", "Mathematical Activities", "Shughuli za Hisabati", "Foundational numeracy and problem solving", "Stadi za nambari na utatuzi wa matatizo"),
+                    area("environmental-activities", "Environmental Activities", "Shughuli za Mazingira", "People, health and the environment", "Watu, afya na mazingira"),
                     area("creative-activities", "Creative Activities", "Shughuli za Ubunifu", "Creative expression and practical skills", "Ubunifu na stadi za vitendo"),
-                    area("cre", "Christian Religious Education", "Elimu ya Dini ya Kikristo", "Christian religious learning", "Elimu ya dini ya Kikristo"),
-                    area("hre", "Hindu Religious Education", "Elimu ya Dini ya Kihindu", "Hindu religious learning", "Elimu ya dini ya Kihindu"),
-                    area("ire", "Islamic Religious Education", "Elimu ya Dini ya Kiislamu", "Islamic religious learning", "Elimu ya dini ya Kiislamu"),
-                    area("indigenous-language", "Indigenous Languages", "Lugha za Asili", "Learning a local indigenous language", "Kujifunza lugha ya asili")
+                    area("indigenous-language", "Indigenous Languages", "Lugha za Asili", "Language and cultural learning", "Lugha na utamaduni"),
+                    area("cre", "Christian Religious Education (choice)", "Elimu ya Dini ya Kikristo (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
+                    area("ire", "Islamic Religious Education (choice)", "Elimu ya Dini ya Kiislamu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
+                    area("hre", "Hindu Religious Education (choice)", "Elimu ya Dini ya Kihindu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni")
                 )
             } else {
                 listOf(
@@ -37,17 +37,13 @@ data class LearningArea(
                     area("kiswahili", "Kiswahili", "Kiswahili", "Language and communication", "Lugha na mawasiliano"),
                     area("mathematics", "Mathematics", "Hisabati", "Numeracy and problem solving", "Stadi za nambari na utatuzi wa matatizo"),
                     area("science-technology", "Science and Technology", "Sayansi na Teknolojia", "Scientific inquiry and technology", "Uchunguzi wa kisayansi na teknolojia"),
-                    area("agriculture", "Agriculture", "Kilimo", "Agriculture and food production", "Kilimo na uzalishaji wa chakula"),
-                    area("social-studies", "Social Studies", "Maarifa ya Jamii", "People, places and citizenship", "Watu, maeneo na uraia"),
+                    area("agriculture", "Agriculture and Nutrition", "Kilimo na Lishe", "Agriculture, food production and nutrition", "Kilimo, uzalishaji wa chakula na lishe"),
+                    area("social-studies", "Social Studies", "Maarifa ya Jamii", "People, places, resources and citizenship", "Watu, maeneo, rasilimali na uraia"),
                     area("creative-arts", "Creative Arts", "Sanaa za Ubunifu", "Creative expression and performance", "Ubunifu na maonyesho"),
-                    area("cre", "Christian Religious Education", "Elimu ya Dini ya Kikristo", "Christian religious learning", "Elimu ya dini ya Kikristo"),
-                    area("hre", "Hindu Religious Education", "Elimu ya Dini ya Kihindu", "Hindu religious learning", "Elimu ya dini ya Kihindu"),
-                    area("ire", "Islamic Religious Education", "Elimu ya Dini ya Kiislamu", "Islamic religious learning", "Elimu ya dini ya Kiislamu"),
-                    area("arabic", "Arabic", "Kiarabu", "Foreign language option", "Chaguo la lugha ya kigeni"),
-                    area("french", "French", "Kifaransa", "Foreign language option", "Chaguo la lugha ya kigeni"),
-                    area("german", "German", "Kijerumani", "Foreign language option", "Chaguo la lugha ya kigeni"),
-                    area("indigenous-language", "Indigenous Language", "Lugha ya Asili", "Learning a local indigenous language", "Kujifunza lugha ya asili"),
-                    area("mandarin", "Mandarin", "Kichina (Mandarin)", "Foreign language option", "Chaguo la lugha ya kigeni")
+                    area("cre", "Christian Religious Education (choice)", "Elimu ya Dini ya Kikristo (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
+                    area("ire", "Islamic Religious Education (choice)", "Elimu ya Dini ya Kiislamu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
+                    area("hre", "Hindu Religious Education (choice)", "Elimu ya Dini ya Kihindu (chaguo)", "Choose the religious education option offered by your school", "Chagua somo la dini linalotolewa shuleni"),
+                    area("indigenous-language", "Indigenous Language (enrichment)", "Lugha ya Asili (nyongeza)", "Optional language enrichment where offered", "Nyongeza ya lugha inapopatikana")
                 )
             }
         }
