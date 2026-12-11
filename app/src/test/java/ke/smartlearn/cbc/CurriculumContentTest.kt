@@ -9,7 +9,7 @@ class CurriculumContentTest {
     @Test
     fun everyCataloguedLearningAreaHasLessonsForEveryGrade() {
         for (grade in 1..6) {
-            val areas = CurriculumCatalog.catalogForGrade(grade)
+            val areas = LearningArea.catalogForGrade(grade)
             assertTrue("Grade $grade should have learning areas", areas.isNotEmpty())
 
             for (area in areas) {
@@ -25,7 +25,7 @@ class CurriculumContentTest {
     @Test
     fun lessonIdsAreUniqueWithinEachGradeAndArea() {
         for (grade in 1..6) {
-            for (area in CurriculumCatalog.catalogForGrade(grade)) {
+            for (area in LearningArea.catalogForGrade(grade)) {
                 val lessons = CurriculumLessons.forArea(grade, area.id)
                 val ids = lessons.map { it.id }
                 assertTrue(
@@ -39,7 +39,7 @@ class CurriculumContentTest {
     @Test
     fun everyLessonHasCompleteEnglishAndKiswahiliFields() {
         for (grade in 1..6) {
-            for (area in CurriculumCatalog.catalogForGrade(grade)) {
+            for (area in LearningArea.catalogForGrade(grade)) {
                 for (lesson in CurriculumLessons.forArea(grade, area.id)) {
                     val fields = listOf(
                         lesson.titleEn, lesson.titleSw,
