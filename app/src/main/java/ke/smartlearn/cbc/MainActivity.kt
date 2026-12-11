@@ -585,39 +585,40 @@ private fun LearningAreaScreen(
     contentPadding: PaddingValues,
     onBack: () -> Unit
 ) {
-    Column(
-        Modifier.fillMaxSize().padding(contentPadding).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        Text(if (swahili) area.nameSw else area.nameEn,
-            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text("${if (swahili) "Darasa" else "Grade"} $grade",
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Card(shape = RoundedCornerShape(18.dp)) {
-            Column(Modifier.fillMaxWidth().padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (swahili) "Mtaala wa KICD" else "KICD curriculum",
-                    fontWeight = FontWeight.Bold)
-                Text(
-                    if (swahili)
-                        "Eneo hili limeorodheshwa kulingana na muundo wa mtaala wa darasa hili. Mada na masomo yataongezwa kwa kufuata muundo rasmi wa KICD."
-                    else
-                        "This learning area is listed for this grade. Topics and lessons will be added using the corresponding official KICD curriculum design.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-        Text(if (swahili) "Masomo" else "Lessons",
-            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Text(
-            if (swahili) "Maudhui ya masomo yanatayarishwa kwa hatua inayofuata ya ujenzi wa mtaala."
-            else "Lesson content is being prepared against the official grade-specific curriculum design.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+    if (grade == 1 && area.id == "mathematical-activities") {
+        GradeOneMathLearningScreen(
+            swahili = swahili,
+            contentPadding = contentPadding,
+            onBack = onBack
         )
-        OutlinedButton(onClick = onBack) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-            Spacer(Modifier.width(6.dp))
-            Text(if (swahili) "Maeneo ya kujifunza" else "Learning areas")
+    } else {
+        Column(
+            Modifier.fillMaxSize().padding(contentPadding).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text(if (swahili) area.nameSw else area.nameEn,
+                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("${if (swahili) "Darasa" else "Grade"} $grade",
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Card(shape = RoundedCornerShape(18.dp)) {
+                Column(Modifier.fillMaxWidth().padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (swahili) "Mtaala wa KICD" else "KICD curriculum",
+                        fontWeight = FontWeight.Bold)
+                    Text(
+                        if (swahili)
+                            "Mada na masomo ya eneo hili yataongezwa kwa kufuata muundo rasmi wa KICD wa darasa hili."
+                        else
+                            "Lessons for this learning area will be added against the official KICD design for this grade.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            OutlinedButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text(if (swahili) "Maeneo ya kujifunza" else "Learning areas")
+            }
         }
     }
 }
