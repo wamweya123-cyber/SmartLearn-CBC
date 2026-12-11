@@ -47,14 +47,14 @@ class MainActivity : ComponentActivity() {
             applicationContext,
             SmartLearnDatabase::class.java,
             "smartlearn-local.db"
-        ).build()
-        setContent { SmartLearnApp(database.learnerDao()) }
+        ).addMigrations(SmartLearnDatabase.MIGRATION_1_2).build()
+        setContent { SmartLearnApp(database.learnerDao(), database.quizAttemptDao()) }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SmartLearnApp(learnerDao: LearnerDao) {
+private fun SmartLearnApp(learnerDao: LearnerDao, quizAttemptDao: QuizAttemptDao) {
     val learners by learnerDao.observeAll().collectAsState(initial = emptyList())
     val coroutineScope = rememberCoroutineScope()
     var selectedLearner by remember { mutableStateOf<LearnerEntity?>(null) }
@@ -264,8 +264,10 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                     )
                 } else {
                     LearningAreaScreen(
+                        learnerId = learner.id,
                         grade = learner.grade,
                         area = selectedLearningArea!!,
+                        quizAttemptDao = quizAttemptDao,
                         swahili = swahili,
                         contentPadding = padding,
                         onBack = { selectedLearningArea = null }
@@ -579,8 +581,10 @@ private fun LearnerLearningHome(
 
 @Composable
 private fun LearningAreaScreen(
+    learnerId: Long,
     grade: Int,
     area: LearningArea,
+    quizAttemptDao: QuizAttemptDao,
     swahili: Boolean,
     contentPadding: PaddingValues,
     onBack: () -> Unit
@@ -597,6 +601,9 @@ private fun LearningAreaScreen(
             grade = grade,
             areaTitle = if (swahili) area.nameSw else area.nameEn,
             lessons = preparedLessons,
+            learnerId = learnerId,
+            areaId = area.id,
+            attemptDao = quizAttemptDao,
             swahili = swahili,
             contentPadding = contentPadding,
             onBack = onBack
