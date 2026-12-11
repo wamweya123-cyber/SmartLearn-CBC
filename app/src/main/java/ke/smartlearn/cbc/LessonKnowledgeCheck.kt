@@ -36,7 +36,9 @@ private fun subjectKnowledgeQuestion(areaId: String, grade: Int, swahili: Boolea
         CheckQuestion(if (swahili) promptSw else promptEn, if (swahili) sw else en, answer)
 
     return when (areaId) {
-        "mathematical-activities", "mathematics" -> when (grade) {
+        "mathematical-activities", "mathematics" -> if (grade == 1 && areaId == "mathematical-activities") {
+            q("Which pair belongs in the same colour group?", "Ni jozi ipi ina vitu vya rangi moja?", listOf("Red pencil and red cup", "Red pencil and blue cup", "Book and spoon"), listOf("Penseli nyekundu na kikombe chekundu", "Penseli nyekundu na kikombe cha bluu", "Kitabu na kijiko"))
+        } else when (grade) {
             1 -> q("What is 3 + 2?", "3 + 2 ni ngapi?", listOf("4", "5", "6"), listOf("4", "5", "6"), 1)
             2 -> q("What is 12 + 5?", "12 + 5 ni ngapi?", listOf("15", "17", "18"), listOf("15", "17", "18"), 1)
             3 -> q("How many objects are in 4 groups of 3?", "Makundi 4 yenye vitu 3 kila moja yana vitu vingapi?", listOf("7", "12", "16"), listOf("7", "12", "16"), 1)
