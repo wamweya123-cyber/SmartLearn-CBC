@@ -196,7 +196,20 @@ internal object AdditionalCurriculumLessons {
                 titleSw = seed.sw,
                 objectiveEn = "Explore the topic “" + seed.en + "” and apply what you learn in a familiar situation.",
                 objectiveSw = "Chunguza mada ya “" + seed.sw + "” na utumie ulichojifunza katika hali unayoifahamu.",
-                explanationEn = explanation,
+                explanationEn = when (areaId) {
+                    "kiswahili" -> "Kiswahili learning develops listening, speaking, reading and writing. Learners build vocabulary, form clear sentences and listen carefully to understand messages."
+                    "environmental-activities" -> "The environment includes people, plants, animals, water, air and other things around us. Observation helps us understand living things and care for health and resources."
+                    "creative-activities" -> "Creative work helps learners express ideas through art, music, movement and available materials. Planning, safe choices, practice and respect for others improve creative work."
+                    "mathematical-activities", "mathematics" -> "Mathematics helps us solve everyday problems. Read carefully, identify useful information, choose a suitable method and check whether the answer makes sense. Use objects or drawings when helpful."
+                    "science-technology" -> "Science uses questions, observation and evidence to understand the world. Make careful observations, record findings and use tools safely with teacher guidance."
+                    "agriculture" -> "Agriculture involves growing plants and caring for animals responsibly. Healthy soil, clean water, hygiene, good nutrition and proper storage support families and communities."
+                    "social-studies" -> "Social studies helps us understand people, places, history, resources and our responsibilities. Respect differences, use evidence when learning about places and contribute positively to the community."
+                    "creative-arts" -> "Creative arts communicate ideas through line, shape, colour, sound, rhythm and movement. Planning, practice and cooperation help learners explain the message in their work."
+                    "cre" -> "Christian Religious Education explores values such as love, honesty, forgiveness and service. Learners can apply these values by respecting people and helping others."
+                    "ire" -> "Islamic Religious Education explores kindness, truthfulness, cleanliness, gratitude and care for others. These values are reflected in good conduct and daily responsibility."
+                    "hre" -> "Hindu Religious Education explores truth, compassion, respect and non-harm. These values guide thoughtful choices that consider other people and the environment."
+                    else -> "Community languages preserve communication, history and knowledge across generations. Learn from fluent speakers and respect different dialects and cultures."
+                },
                 explanationSw = when (areaId) {
                     "kiswahili" -> "Lugha hutuwezesha kusikiliza, kuzungumza, kusoma na kuandika. Jifunze msamiati mpya, tumia maneno katika sentensi na usikilize kwa makini ili kuelewa ujumbe."
                     "environmental-activities" -> "Mazingira yanajumuisha watu, mimea, wanyama, maji, hewa na vitu vinavyotuzunguka. Kuchunguza mazingira hutusaidia kuelewa uhusiano wa viumbe na namna ya kutunza afya na rasilimali."
@@ -210,7 +223,19 @@ internal object AdditionalCurriculumLessons {
                     "hre" -> "Mafundisho ya Kihindu yanahimiza ukweli, huruma, heshima na kutodhuru viumbe. Maadili haya husaidia mtu kufanya maamuzi yanayojali wengine na mazingira."
                     else -> "Lugha za jamii huhifadhi mawasiliano, historia na maarifa ya vizazi. Jifunze kutoka kwa wazungumzaji wenye ujuzi na heshimu lahaja na tamaduni mbalimbali."
                 },
-                exampleEn = example,
+                exampleEn = when (areaId) {
+                    "kiswahili" -> "Read a sentence aloud, explain its meaning and use a new word in a sentence of your own."
+                    "environmental-activities" -> "Planting a tree, saving water and putting waste in the correct place are ways to care for the environment."
+                    "creative-activities", "creative-arts" -> "A drawing, song or short play can communicate a message about caring for the environment."
+                    "mathematical-activities", "mathematics" -> "When shopping, addition can find the total cost and subtraction can help calculate change."
+                    "science-technology" -> "By observing a plant over several days, you can record changes in its height and number of leaves."
+                    "agriculture" -> "A plant needs water, light, air and suitable soil to grow well."
+                    "social-studies" -> "A map uses symbols to show places such as schools, roads, rivers and hospitals."
+                    "cre" -> "Helping a classmate who needs support is one way to show love."
+                    "ire" -> "Telling the truth and helping a neighbour are examples of kindness."
+                    "hre" -> "Treating people and living things with compassion shows respect for life."
+                    else -> "A community elder can teach a greeting, proverb or story in a local language."
+                },
                 exampleSw = when (areaId) {
                     "kiswahili" -> "Soma sentensi kwa sauti, eleza maana yake, kisha tumia neno jipya katika sentensi yako."
                     "environmental-activities" -> "Kupanda mti, kutunza maji na kuweka taka mahali panapofaa ni njia za kutunza mazingira."
@@ -224,7 +249,19 @@ internal object AdditionalCurriculumLessons {
                     "hre" -> "Kuwatendea watu na viumbe kwa huruma ni mfano wa kuonyesha heshima kwa uhai."
                     else -> "Mzee wa jamii anaweza kufundisha salamu, methali au hadithi katika lugha ya eneo."
                 },
-                activityEn = activity,
+                activityEn = when (areaId) {
+                    "kiswahili" -> "Write three sentences using vocabulary related to this topic. Read them aloud and check the spelling."
+                    "environmental-activities" -> "Observe your surroundings. Record three things you notice and suggest two ways to care for them."
+                    "creative-activities", "creative-arts" -> "Create a short piece of art about this topic using safe available materials. Explain its message."
+                    "mathematical-activities", "mathematics" -> "Create an everyday problem related to this topic. Solve it and show your steps."
+                    "science-technology" -> "Write an investigation question about this topic. Explain what you would observe and how you would record findings safely."
+                    "agriculture" -> "Observe a nearby garden or farm. Identify one good practice and suggest one improvement."
+                    "social-studies" -> "Give two examples from your community related to this topic. Explain why they are important."
+                    "cre" -> "Name one helpful action you can take at home or school and explain why it matters."
+                    "ire" -> "Name one kind action you can take at home or school and explain its benefit."
+                    "hre" -> "Name one action that shows compassion or avoids harming living things."
+                    else -> "Learn a greeting, saying or short story from a speaker of a community language. Write its meaning."
+                },
                 activitySw = when (areaId) {
                     "kiswahili" -> "Andika sentensi tatu ukitumia msamiati unaohusiana na mada hii. Zisome kwa sauti na uhakiki tahajia."
                     "environmental-activities" -> "Chunguza mazingira yako. Andika mambo matatu uliyoona na upendekeze hatua mbili za kuyatunza."
