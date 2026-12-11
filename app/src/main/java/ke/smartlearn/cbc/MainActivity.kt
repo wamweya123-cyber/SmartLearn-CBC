@@ -258,7 +258,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                     LearnerLearningHome(
                         learner = learner,
                         swahili = swahili,
-                        onOpenLearningAreas = { selectedLearningArea = LearningArea.catalogForGrade(learner.grade).firstOrNull() },
+                        contentPadding = padding,
                         onOpenArea = { selectedLearningArea = it }
                     )
                 } else {
@@ -266,6 +266,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
                         grade = learner.grade,
                         area = selectedLearningArea!!,
                         swahili = swahili,
+                        contentPadding = padding,
                         onBack = { selectedLearningArea = null }
                     )
                 }
@@ -346,10 +347,11 @@ private fun SmartLearnApp(learnerDao: LearnerDao) {
 private fun ParentDashboard(
     learners: List<LearnerEntity>,
     swahili: Boolean,
+    contentPadding: PaddingValues,
     onBack: () -> Unit
 ) {
     Column(
-        Modifier.fillMaxSize().padding(16.dp),
+        Modifier.fillMaxSize().padding(contentPadding).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         TextButton(onClick = onBack) { Text(if (swahili) "Funga dashibodi" else "Lock parent dashboard") }
@@ -538,12 +540,12 @@ private fun LearnerEditorDialog(
 private fun LearnerLearningHome(
     learner: LearnerEntity,
     swahili: Boolean,
-    onOpenLearningAreas: () -> Unit,
+    contentPadding: PaddingValues,
     onOpenArea: (LearningArea) -> Unit
 ) {
     val areas = LearningArea.catalogForGrade(learner.grade)
     Column(
-        Modifier.fillMaxSize().padding(16.dp),
+        Modifier.fillMaxSize().padding(contentPadding).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text(learner.name, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
