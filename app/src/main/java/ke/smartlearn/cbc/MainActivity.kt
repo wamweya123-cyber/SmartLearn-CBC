@@ -630,6 +630,8 @@ private fun LearningAreaScreen(
     val preparedLessons = CurriculumLessons.forArea(grade, area.id)
     if (grade == 1 && area.id == "mathematical-activities") {
         GradeOneMathLearningScreen(
+            learnerId = learnerId,
+            attemptDao = quizAttemptDao,
             swahili = swahili,
             contentPadding = contentPadding,
             onBack = onBack
