@@ -276,7 +276,167 @@ internal object AdditionalCurriculumLessons {
                     else -> "Jifunze salamu, msemo au hadithi fupi kutoka kwa mzungumzaji wa lugha unayochagua. Andika maana yake."
                 }
             )
-        ) + listOf(practiceLesson(grade, areaId), challengeLesson(grade, areaId))
+        ) + listOf(practiceLesson(grade, areaId), challengeLesson(grade, areaId), extensionLesson(grade, areaId))
+    }
+
+    private fun extensionLesson(grade: Int, areaId: String): CurriculumLesson {
+        val titlesEn = when (areaId) {
+            "kiswahili" -> listOf("Describing people and places", "Using new words in sentences", "Question and answer sentences", "Tenses in everyday communication", "Summarising information", "Writing for different purposes")
+            "environmental-activities" -> listOf("Weather around us", "Plants and their needs", "Keeping water clean", "Weather records and patterns", "Human activities and habitats", "Responsible use of natural resources")
+            "creative-activities" -> listOf("Making pictures with shapes", "Creating a rhythm", "Making useful objects", "Combining art elements", "Sharing creative ideas", "Preparing a group presentation")
+            "mathematical-activities" -> listOf("Counting groups of objects", "Adding and taking away", "Making and extending patterns", "Grouping numbers by place value", "Using fractions in daily life", "Choosing operations to solve problems")
+            "mathematics" -> listOf("Comparing and ordering numbers", "Using addition and subtraction", "Multiplication in equal groups", "Comparing fractions", "Perimeter and area", "Solving multi-step problems")
+            "science-technology" -> listOf("Sorting materials", "How plants grow", "Changes in water", "Keeping the body healthy", "Simple forces in action", "Energy and responsible technology")
+            "agriculture" -> listOf("Seeds and germination", "Watering plants carefully", "Protecting soil", "Making and using compost", "Caring for domestic animals", "Food handling and storage")
+            "social-studies" -> listOf("People who help us", "Rules at home and school", "Features of our locality", "Using directions", "How people earn a living", "Taking part in community decisions")
+            "creative-arts" -> listOf("Drawing lines and shapes", "Keeping a steady beat", "Making a simple model", "Using colour and texture", "Preparing a short performance", "Reviewing and improving artwork")
+            "cre" -> listOf("Sharing with others", "Showing respect", "Making honest choices", "Forgiving others", "Caring for the environment", "Serving the community")
+            "ire" -> listOf("Using kind words", "Practising cleanliness", "Showing gratitude", "Keeping promises", "Helping people in need", "Being responsible in society")
+            "hre" -> listOf("Speaking truthfully", "Respecting living things", "Showing compassion", "Practising self-discipline", "Avoiding harm", "Serving others responsibly")
+            else -> listOf("Learning family greetings", "Naming familiar objects", "Describing people and places", "Holding a simple conversation", "Understanding proverbs", "Sharing a community story")
+        }
+        val titlesSw = when (areaId) {
+            "kiswahili" -> listOf("Kuelezea watu na mahali", "Kutumia msamiati mpya katika sentensi", "Sentensi za maswali na majibu", "Nyakati katika mawasiliano ya kila siku", "Kufupisha taarifa", "Kuandika kwa madhumuni tofauti")
+            "environmental-activities" -> listOf("Hali ya hewa inayotuzunguka", "Mimea na mahitaji yake", "Kutunza maji yawe safi", "Rekodi na mifumo ya hali ya hewa", "Shughuli za binadamu na makazi ya viumbe", "Matumizi bora ya rasilimali za asili")
+            "creative-activities" -> listOf("Kutengeneza picha kwa maumbo", "Kutunga mdundo", "Kutengeneza vitu vya matumizi", "Kuunganisha vipengele vya sanaa", "Kushiriki mawazo ya ubunifu", "Kuandaa uwasilishaji wa kikundi")
+            "mathematical-activities" -> listOf("Kuhesabu makundi ya vitu", "Kujumlisha na kutoa", "Kutengeneza na kuendeleza mifumo", "Kupanga nambari kwa thamani ya nafasi", "Kutumia sehemu katika maisha ya kila siku", "Kuchagua matendo ya kutatua matatizo")
+            "mathematics" -> listOf("Kulinganisha na kupanga nambari", "Kutumia kujumlisha na kutoa", "Kuzidisha kwa kutumia makundi sawa", "Kulinganisha sehemu", "Mzingo na eneo", "Kutatua matatizo ya hatua nyingi")
+            "science-technology" -> listOf("Kupanga vitu kulingana na sifa", "Jinsi mimea inavyokua", "Mabadiliko ya maji", "Kutunza afya ya mwili", "Nguvu rahisi katika vitendo", "Nishati na matumizi bora ya teknolojia")
+            "agriculture" -> listOf("Mbegu na uotaji", "Kumwagilia mimea kwa uangalifu", "Kulinda udongo", "Kutengeneza na kutumia mboji", "Kutunza wanyama wa nyumbani", "Utunzaji na uhifadhi wa chakula")
+            "social-studies" -> listOf("Watu wanaotusaidia", "Sheria nyumbani na shuleni", "Sifa za eneo tunaloishi", "Kutumia mielekeo", "Jinsi watu wanavyopata riziki", "Kushiriki katika maamuzi ya jamii")
+            "creative-arts" -> listOf("Kuchora mistari na maumbo", "Kudumisha mdundo", "Kutengeneza kielelezo rahisi", "Kutumia rangi na umbile", "Kuandaa onesho fupi", "Kutathmini na kuboresha kazi ya sanaa")
+            "cre" -> listOf("Kushiriki na wengine", "Kuonyesha heshima", "Kufanya maamuzi ya ukweli", "Kuwasamehe wengine", "Kutunza mazingira", "Kuitumikia jamii")
+            "ire" -> listOf("Kutumia maneno ya wema", "Kudumisha usafi", "Kuonyesha shukrani", "Kutimiza ahadi", "Kuwasaidia wenye mahitaji", "Kuwajibika katika jamii")
+            "hre" -> listOf("Kusema ukweli", "Kuheshimu viumbe hai", "Kuonyesha huruma", "Kujidhibiti", "Kuepuka madhara", "Kuwahudumia wengine kwa uwajibikaji")
+            else -> listOf("Kujifunza salamu za familia", "Kutaja vitu vinavyofahamika", "Kuelezea watu na mahali", "Kufanya mazungumzo rahisi", "Kuelewa methali", "Kushiriki hadithi ya jamii")
+        }
+        val objectiveEn = when (areaId) {
+            "kiswahili" -> "Use suitable Kiswahili vocabulary and sentence patterns to communicate clearly about the topic."
+            "environmental-activities" -> "Observe an environmental feature, describe it accurately and suggest a responsible action."
+            "creative-activities", "creative-arts" -> "Use creative skills and suitable materials to produce and explain an original piece of work."
+            "mathematical-activities", "mathematics" -> "Choose and apply a mathematical idea, show the working and check the answer."
+            "science-technology" -> "Describe a scientific idea using observations and explain how to act safely."
+            "agriculture" -> "Explain a suitable agricultural practice and how it supports healthy plants, animals or food."
+            "social-studies" -> "Describe how people, places and responsibilities are connected in a community."
+            "cre" -> "Explain how Christian values can guide a respectful and helpful action."
+            "ire" -> "Explain how Islamic values can guide a respectful and responsible action."
+            "hre" -> "Explain how Hindu values can guide a compassionate and responsible action."
+            else -> "Use words and expressions learned from a fluent community-language speaker in a suitable context."
+        }
+        val objectiveSw = when (areaId) {
+            "kiswahili" -> "Tumia msamiati na miundo ya sentensi ya Kiswahili inayofaa kuwasiliana kwa uwazi kuhusu mada."
+            "environmental-activities" -> "Chunguza kipengele cha mazingira, kieleze kwa usahihi na upendekeze tendo la uwajibikaji."
+            "creative-activities", "creative-arts" -> "Tumia ujuzi wa ubunifu na vifaa vinavyofaa kutengeneza na kueleza kazi asilia."
+            "mathematical-activities", "mathematics" -> "Chagua na utumie wazo la kihisabati, onyesha hatua na uhakiki jibu."
+            "science-technology" -> "Eleza wazo la kisayansi kwa kutumia uchunguzi na ueleze jinsi ya kutenda kwa usalama."
+            "agriculture" -> "Eleza mbinu inayofaa ya kilimo na jinsi inavyosaidia mimea, wanyama au chakula kuwa na afya."
+            "social-studies" -> "Eleza jinsi watu, maeneo na wajibu vinavyohusiana katika jamii."
+            "cre" -> "Eleza jinsi maadili ya Kikristo yanavyoweza kuongoza tendo la heshima na msaada."
+            "ire" -> "Eleza jinsi maadili ya Kiislamu yanavyoweza kuongoza tendo la heshima na uwajibikaji."
+            "hre" -> "Eleza jinsi maadili ya Kihindu yanavyoweza kuongoza tendo la huruma na uwajibikaji."
+            else -> "Tumia maneno na misemo uliyojifunza kutoka kwa mzungumzaji mwenye ufasaha katika hali inayofaa."
+        }
+        val explanationEn = when (areaId) {
+            "kiswahili" -> "Language becomes clearer when words are chosen for their meaning and audience. Build complete sentences, connect related ideas and check that your message is easy to understand."
+            "environmental-activities" -> "Careful observation helps us describe weather, plants, water and local habitats. Recording what we notice helps us make sensible decisions about caring for the environment."
+            "creative-activities", "creative-arts" -> "Creative work develops through trying ideas, selecting materials and improving a design. Line, shape, colour, rhythm and movement can all help communicate a message."
+            "mathematical-activities", "mathematics" -> "Mathematical ideas can be represented with objects, drawings, number sentences and measurements. Select a method that fits the problem and check the result using another approach when possible."
+            "science-technology" -> "Scientific understanding grows when learners observe, compare and describe changes. Use safe, simple materials and record what happens rather than guessing."
+            "agriculture" -> "Good agricultural practices protect soil, use water wisely and support healthy food production. Plants and animals need suitable conditions and regular responsible care."
+            "social-studies" -> "Communities depend on people carrying out different roles. Maps, directions, rules and shared decisions help people understand places and work together."
+            "cre" -> "Christian values such as love, honesty, forgiveness and service can be practised through everyday choices and respectful relationships."
+            "ire" -> "Islamic values such as cleanliness, gratitude, kindness and truthfulness can guide daily conduct and strengthen care for others."
+            "hre" -> "Hindu values such as truth, compassion, self-discipline and respect for life can guide thoughtful decisions and relationships."
+            else -> "Community languages carry local knowledge and identity. Practising words, expressions and stories with fluent speakers helps preserve their meaning and respectful use."
+        }
+        val explanationSw = when (areaId) {
+            "kiswahili" -> "Lugha huwa wazi zaidi maneno yanapochaguliwa kulingana na maana na msikilizaji. Tunga sentensi kamili, unganisha mawazo yanayohusiana na uhakiki kuwa ujumbe unaeleweka."
+            "environmental-activities" -> "Uchunguzi makini hutusaidia kueleza hali ya hewa, mimea, maji na makazi ya viumbe. Kurekodi tunachokiona hutusaidia kufanya maamuzi bora ya kutunza mazingira."
+            "creative-activities", "creative-arts" -> "Kazi ya ubunifu hukua kwa kujaribu mawazo, kuchagua vifaa na kuboresha muundo. Mstari, umbo, rangi, mdundo na mwendo vinaweza kusaidia kuwasilisha ujumbe."
+            "mathematical-activities", "mathematics" -> "Mawazo ya kihisabati yanaweza kuwakilishwa kwa vitu, michoro, sentensi za nambari na vipimo. Chagua njia inayofaa tatizo na uhakiki matokeo kwa kutumia njia nyingine inapowezekana."
+            "science-technology" -> "Uelewa wa kisayansi huimarika wanafunzi wanapochunguza, kulinganisha na kueleza mabadiliko. Tumia vifaa rahisi na salama na rekodi kinachotokea badala ya kubahatisha."
+            "agriculture" -> "Mbinu bora za kilimo hulinda udongo, hutumia maji kwa busara na kusaidia uzalishaji wa chakula chenye afya. Mimea na wanyama huhitaji mazingira yanayofaa na utunzaji wa mara kwa mara."
+            "social-studies" -> "Jamii hutegemea watu wanaotekeleza majukumu tofauti. Ramani, mielekeo, sheria na maamuzi ya pamoja huwasaidia watu kuelewa maeneo na kushirikiana."
+            "cre" -> "Maadili ya Kikristo kama upendo, ukweli, msamaha na huduma yanaweza kutendwa kupitia maamuzi ya kila siku na mahusiano yenye heshima."
+            "ire" -> "Maadili ya Kiislamu kama usafi, shukrani, wema na ukweli yanaweza kuongoza mwenendo wa kila siku na kuimarisha kuwajali wengine."
+            "hre" -> "Maadili ya Kihindu kama ukweli, huruma, kujidhibiti na heshima kwa uhai yanaweza kuongoza maamuzi na mahusiano yenye busara."
+            else -> "Lugha za jamii hubeba maarifa na utambulisho wa eneo. Kujizoeza maneno, misemo na hadithi pamoja na wazungumzaji wenye ufasaha husaidia kuhifadhi maana na matumizi yenye heshima."
+        }
+        val exampleEn = when (areaId) {
+            "kiswahili" -> "Describe a familiar place using three clear sentences and include words that show size, colour or location."
+            "environmental-activities" -> "A simple weather record can show whether a day was sunny, cloudy or rainy and help explain a pattern."
+            "creative-activities", "creative-arts" -> "A learner can combine shapes, colour and a short message to make a poster about caring for shared spaces."
+            "mathematical-activities", "mathematics" -> "If 3 groups have 8 objects each, multiplication gives 3 × 8 = 24 objects altogether."
+            "science-technology" -> "A learner can compare two materials and record which one absorbs more water, using teacher-approved materials."
+            "agriculture" -> "Seeds need suitable moisture, air and warmth to germinate; young plants then need light and continued care."
+            "social-studies" -> "A simple map can show the route from home to school using a title, symbols and directions."
+            "cre" -> "A learner who admits a mistake and tries to correct it is practising honesty and responsibility."
+            "ire" -> "A learner who keeps a promise and thanks someone for help is practising responsibility and gratitude."
+            "hre" -> "A learner who speaks truthfully and treats living things gently is practising truth and compassion."
+            else -> "A fluent speaker can explain a proverb, its meaning and a situation in which it is appropriate."
+        }
+        val exampleSw = when (areaId) {
+            "kiswahili" -> "Elezea mahali unapopafahamu kwa sentensi tatu zilizo wazi na utumie maneno yanayoonyesha ukubwa, rangi au mahali."
+            "environmental-activities" -> "Rekodi rahisi ya hali ya hewa inaweza kuonyesha siku yenye jua, mawingu au mvua na kusaidia kueleza mfumo."
+            "creative-activities", "creative-arts" -> "Mwanafunzi anaweza kuunganisha maumbo, rangi na ujumbe mfupi kutengeneza bango la kutunza maeneo ya pamoja."
+            "mathematical-activities", "mathematics" -> "Ikiwa makundi 3 yana vitu 8 kila moja, kuzidisha kunatoa 3 × 8 = vitu 24 kwa jumla."
+            "science-technology" -> "Mwanafunzi anaweza kulinganisha vifaa viwili na kurekodi kipi hufyonza maji mengi zaidi kwa kutumia vifaa vilivyoidhinishwa na mwalimu."
+            "agriculture" -> "Mbegu huhitaji unyevu, hewa na joto linalofaa ili kuota; miche huhitaji mwanga na utunzaji unaoendelea."
+            "social-studies" -> "Ramani rahisi inaweza kuonyesha njia kutoka nyumbani hadi shuleni kwa kutumia kichwa, alama na mielekeo."
+            "cre" -> "Mwanafunzi anayekubali kosa na kujaribu kulirekebisha anatenda ukweli na uwajibikaji."
+            "ire" -> "Mwanafunzi anayetimiza ahadi na kumshukuru aliyemsaidia anatenda uwajibikaji na shukrani."
+            "hre" -> "Mwanafunzi anayesema ukweli na kutendea viumbe hai kwa upole anatenda ukweli na huruma."
+            else -> "Mzungumzaji mwenye ufasaha anaweza kueleza methali, maana yake na hali inayofaa kuitumia."
+        }
+        val levelEn = when (grade) {
+            1, 2 -> "Use pictures, real objects and short spoken answers."
+            3, 4 -> "Write a few connected sentences and explain one reason for your answer."
+            else -> "Organise your explanation, give supporting details and check your work independently."
+        }
+        val levelSw = when (grade) {
+            1, 2 -> "Tumia picha, vitu halisi na majibu mafupi ya kusema."
+            3, 4 -> "Andika sentensi chache zinazohusiana na utoe sababu moja ya jibu lako."
+            else -> "Panga maelezo yako, toa hoja zinazounga mkono na uhakiki kazi yako mwenyewe."
+        }
+        val activityEn = when (areaId) {
+            "kiswahili" -> "Prepare a short description or conversation using the new vocabulary. Read it aloud and improve one sentence."
+            "environmental-activities" -> "Keep a short observation record about one local plant, water source or weather condition. Suggest one way to care for it."
+            "creative-activities", "creative-arts" -> "Make a small creative piece that communicates a helpful message. Explain the materials and design choices you made."
+            "mathematical-activities", "mathematics" -> "Create a problem based on a familiar situation. Solve it, show each step and check the answer."
+            "science-technology" -> "Plan a safe observation or comparison. Record what you notice and write a conclusion supported by the evidence."
+            "agriculture" -> "Prepare a simple care plan for a plant or food garden. Include water, soil and regular care tasks."
+            "social-studies" -> "Draw or describe a familiar community place. Identify its important features and explain how people use it."
+            "cre" -> "Describe a situation where honesty, kindness or forgiveness would help. Suggest a respectful response."
+            "ire" -> "Describe a situation where gratitude, kindness or responsibility would help. Suggest a respectful response."
+            "hre" -> "Describe a situation where truthfulness, compassion or non-harm would help. Suggest a thoughtful response."
+            else -> "Learn three useful words or one short story from a fluent speaker. Record the meanings and practise respectfully."
+        }
+        val activitySw = when (areaId) {
+            "kiswahili" -> "Andaa maelezo mafupi au mazungumzo kwa kutumia msamiati mpya. Yasome kwa sauti na uboreshe sentensi moja."
+            "environmental-activities" -> "Andika rekodi fupi ya uchunguzi kuhusu mmea, chanzo cha maji au hali ya hewa ya eneo lako. Pendekeza njia moja ya kukitunza."
+            "creative-activities", "creative-arts" -> "Tengeneza kazi ndogo ya ubunifu yenye ujumbe wa manufaa. Eleza vifaa na uchaguzi wa muundo uliotumia."
+            "mathematical-activities", "mathematics" -> "Tunga tatizo kutokana na hali unayoifahamu. Litatue, onyesha kila hatua na uhakiki jibu."
+            "science-technology" -> "Panga uchunguzi au ulinganisho salama. Rekodi unachokiona na uandike hitimisho linaloungwa mkono na ushahidi."
+            "agriculture" -> "Andaa mpango rahisi wa kutunza mmea au bustani ya chakula. Jumuisha maji, udongo na kazi za utunzaji wa mara kwa mara."
+            "social-studies" -> "Chora au eleza mahali unapopafahamu katika jamii. Tambua sifa zake muhimu na ueleze jinsi watu wanavyopatumia."
+            "cre" -> "Eleza hali ambayo ukweli, wema au msamaha unaweza kusaidia. Pendekeza jibu lenye heshima."
+            "ire" -> "Eleza hali ambayo shukrani, wema au uwajibikaji unaweza kusaidia. Pendekeza jibu lenye heshima."
+            "hre" -> "Eleza hali ambayo ukweli, huruma au kutodhuru vinaweza kusaidia. Pendekeza jibu lenye busara."
+            else -> "Jifunze maneno matatu muhimu au hadithi fupi kutoka kwa mzungumzaji mwenye ufasaha. Rekodi maana zake na ujizoeze kwa heshima."
+        }
+        return CurriculumLesson(
+            id = "g" + grade + "-" + areaId + "-extension",
+            titleEn = titlesEn[grade - 1],
+            titleSw = titlesSw[grade - 1],
+            objectiveEn = objectiveEn,
+            objectiveSw = objectiveSw,
+            explanationEn = explanationEn,
+            explanationSw = explanationSw,
+            exampleEn = exampleEn,
+            exampleSw = exampleSw,
+            activityEn = activityEn + " " + levelEn,
+            activitySw = activitySw + " " + levelSw
+        )
     }
 
     private fun challengeLesson(grade: Int, areaId: String): CurriculumLesson {
