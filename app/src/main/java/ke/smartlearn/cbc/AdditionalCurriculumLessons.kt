@@ -194,7 +194,7 @@ internal object AdditionalCurriculumLessons {
                 id = "g" + grade + "-" + areaId + "-starter",
                 titleEn = titleEn,
                 titleSw = seed.sw,
-                objectiveEn = "Explore the topic “" + seed.en + "” and apply what you learn in a familiar situation.",
+                objectiveEn = "Explore the topic “" + titleEn + "” and apply what you learn in a familiar situation.",
                 objectiveSw = "Chunguza mada ya “" + seed.sw + "” na utumie ulichojifunza katika hali unayoifahamu.",
                 explanationEn = when (areaId) {
                     "kiswahili" -> "Kiswahili learning develops listening, speaking, reading and writing. Learners build vocabulary, form clear sentences and listen carefully to understand messages."
