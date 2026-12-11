@@ -45,7 +45,8 @@ internal data class CurriculumLesson(
 
 internal object CurriculumLessons {
     fun forArea(grade: Int, areaId: String): List<CurriculumLesson> =
-        if (areaId == "english") englishForGrade(grade) else emptyList()
+        if (areaId == "english") englishForGrade(grade)
+        else AdditionalCurriculumLessons.forArea(grade, areaId)
 
     private fun lesson(
         id: String, title: String, titleSw: String,
