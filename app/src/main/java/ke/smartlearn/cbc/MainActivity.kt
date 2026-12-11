@@ -119,6 +119,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao, quizAttemptDao: QuizAttemptDao
             if (parentUnlocked) {
                 ParentDashboard(
                     learners = learners,
+                    quizAttemptDao = quizAttemptDao,
                     swahili = swahili,
                     contentPadding = padding,
                     onBack = { parentUnlocked = false }
@@ -349,6 +350,7 @@ private fun SmartLearnApp(learnerDao: LearnerDao, quizAttemptDao: QuizAttemptDao
 @Composable
 private fun ParentDashboard(
     learners: List<LearnerEntity>,
+    quizAttemptDao: QuizAttemptDao,
     swahili: Boolean,
     contentPadding: PaddingValues,
     onBack: () -> Unit
@@ -393,15 +395,11 @@ private fun ParentDashboard(
         }
         Text(if (swahili) "Maendeleo ya masomo" else "Learning progress",
             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-        Card(shape = RoundedCornerShape(18.dp)) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(if (swahili) "Bado hakuna matokeo ya majaribio." else "No test results yet.",
-                    fontWeight = FontWeight.SemiBold)
-                Text(
-                    if (swahili) "Ufuatiliaji wa alama utaongezwa katika hatua ya majaribio."
-                    else "Assessment scores and topic progress will appear here after Stage 4 adds tests.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+        if (learners.isEmpty()) {
+            Text(if (swahili) "Ongeza mwanafunzi ili kuona maendeleo." else "Add a learner to view progress.")
+        } else {
+            learners.forEach { learner ->
+                LearnerProgressCard(learner, quizAttemptDao, swahili)
             }
         }
         Text(
@@ -410,6 +408,46 @@ private fun ParentDashboard(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
+}
+
+@Composable
+private fun LearnerProgressCard(
+    learner: LearnerEntity,
+    quizAttemptDao: QuizAttemptDao,
+    swahili: Boolean
+) {
+    val attempts by quizAttemptDao.observeForLearner(learner.id).collectAsState(initial = emptyList())
+    val totalScore = attempts.sumOf { it.score }
+    val totalQuestions = attempts.sumOf { it.total }
+    val percentage = if (totalQuestions == 0) 0 else (totalScore * 100 / totalQuestions)
+    Card(shape = RoundedCornerShape(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(learner.name, fontWeight = FontWeight.Bold)
+            Text(
+                if (swahili) "Darasa ${learner.grade} • Masomo yaliyopimwa: ${attempts.size}"
+                else "Grade ${learner.grade} • Lessons assessed: ${attempts.size}",
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            if (attempts.isEmpty()) {
+                Text(if (swahili) "Bado hakuna jaribio lililokamilishwa."
+                    else "No completed checks yet.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                Text(
+                    if (swahili) "Wastani wa alama: $percentage%"
+                    else "Average score: $percentage%",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                attempts.take(5).forEach { attempt ->
+                    Text(
+                        "${attempt.areaId.replace('-', ' ')} • ${attempt.score}/${attempt.total}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
+        }
     }
 }
 
