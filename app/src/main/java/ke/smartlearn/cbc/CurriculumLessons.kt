@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -223,6 +225,9 @@ internal fun CurriculumLearningScreen(
     grade: Int,
     areaTitle: String,
     lessons: List<CurriculumLesson>,
+    learnerId: Long,
+    areaId: String,
+    attemptDao: QuizAttemptDao,
     swahili: Boolean,
     contentPadding: androidx.compose.foundation.layout.PaddingValues,
     onBack: () -> Unit
@@ -257,20 +262,33 @@ internal fun CurriculumLearningScreen(
                 }
             }
         } else {
-            TextButton(onClick = { selected = null }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                Text(if (swahili) " Rudi kwenye masomo" else " Back to lessons")
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                TextButton(onClick = { selected = null }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Text(if (swahili) " Rudi kwenye masomo" else " Back to lessons")
+                }
+                Text(if (swahili) selected!!.titleSw else selected!!.titleEn,
+                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                LessonPanel(if (swahili) "Lengo la somo" else "Lesson objective",
+                    if (swahili) selected!!.objectiveSw else selected!!.objectiveEn)
+                LessonPanel(if (swahili) "Jifunze" else "Learn",
+                    if (swahili) selected!!.explanationSw else selected!!.explanationEn)
+                LessonPanel(if (swahili) "Mfano" else "Example",
+                    if (swahili) selected!!.exampleSw else selected!!.exampleEn)
+                LessonPanel(if (swahili) "Jaribu shughuli hii" else "Try this activity",
+                    if (swahili) selected!!.activitySw else selected!!.activityEn)
+                LessonKnowledgeCheck(
+                    learnerId = learnerId,
+                    grade = grade,
+                    areaId = areaId,
+                    lesson = selected!!,
+                    swahili = swahili,
+                    attemptDao = attemptDao
+                )
             }
-            Text(if (swahili) selected!!.titleSw else selected!!.titleEn,
-                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            LessonPanel(if (swahili) "Lengo la somo" else "Lesson objective",
-                if (swahili) selected!!.objectiveSw else selected!!.objectiveEn)
-            LessonPanel(if (swahili) "Jifunze" else "Learn",
-                if (swahili) selected!!.explanationSw else selected!!.explanationEn)
-            LessonPanel(if (swahili) "Mfano" else "Example",
-                if (swahili) selected!!.exampleSw else selected!!.exampleEn)
-            LessonPanel(if (swahili) "Jaribu shughuli hii" else "Try this activity",
-                if (swahili) selected!!.activitySw else selected!!.activityEn)
         }
         Spacer(Modifier.weight(1f))
         TextButton(onClick = onBack) {
