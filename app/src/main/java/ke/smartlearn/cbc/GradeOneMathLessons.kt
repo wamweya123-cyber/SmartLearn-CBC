@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -75,6 +77,8 @@ private val gradeOnePreNumberLessons = listOf(
 
 @Composable
 internal fun GradeOneMathLearningScreen(
+    learnerId: Long,
+    attemptDao: QuizAttemptDao,
     swahili: Boolean,
     contentPadding: androidx.compose.foundation.layout.PaddingValues,
     onBack: () -> Unit
@@ -86,27 +90,53 @@ internal fun GradeOneMathLearningScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (selectedLesson != null) {
-            TextButton(onClick = { selectedLesson = null }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                Text(if (swahili) " Rudi kwenye mada" else " Back to topics")
+            val lesson = selectedLesson!!
+            Column(
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                TextButton(onClick = { selectedLesson = null }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                    Text(if (swahili) " Rudi kwenye mada" else " Back to topics")
+                }
+                Text(
+                    if (swahili) lesson.titleSw else lesson.titleEn,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                LessonSection(
+                    title = if (swahili) "Jifunze" else "Learn",
+                    body = if (swahili) lesson.explanationSw else lesson.explanationEn
+                )
+                LessonSection(
+                    title = if (swahili) "Mfano" else "Example",
+                    body = if (swahili) lesson.exampleSw else lesson.exampleEn
+                )
+                LessonSection(
+                    title = if (swahili) "Jaribu shughuli hii" else "Try this activity",
+                    body = if (swahili) lesson.activitySw else lesson.activityEn
+                )
+                LessonKnowledgeCheck(
+                    learnerId = learnerId,
+                    grade = 1,
+                    areaId = "mathematical-activities",
+                    lesson = CurriculumLesson(
+                        id = "g1-math-" + lesson.id,
+                        titleEn = lesson.titleEn,
+                        titleSw = lesson.titleSw,
+                        objectiveEn = "Sort, order or create patterns using familiar objects.",
+                        objectiveSw = "Panga, weka vitu kwa mfuatano au tengeneza mifumo kwa kutumia vitu unavyovifahamu.",
+                        explanationEn = lesson.explanationEn,
+                        explanationSw = lesson.explanationSw,
+                        exampleEn = lesson.exampleEn,
+                        exampleSw = lesson.exampleSw,
+                        activityEn = lesson.activityEn,
+                        activitySw = lesson.activitySw
+                    ),
+                    swahili = swahili,
+                    attemptDao = attemptDao
+                )
             }
-            Text(
-                if (swahili) selectedLesson!!.titleSw else selectedLesson!!.titleEn,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold
-            )
-            LessonSection(
-                title = if (swahili) "Jifunze" else "Learn",
-                body = if (swahili) selectedLesson!!.explanationSw else selectedLesson!!.explanationEn
-            )
-            LessonSection(
-                title = if (swahili) "Mfano" else "Example",
-                body = if (swahili) selectedLesson!!.exampleSw else selectedLesson!!.exampleEn
-            )
-            LessonSection(
-                title = if (swahili) "Jaribu shughuli hii" else "Try this activity",
-                body = if (swahili) selectedLesson!!.activitySw else selectedLesson!!.activityEn
-            )
         } else {
             Text(
                 if (swahili) "Namba: Shughuli za kabla ya namba" else "Numbers: Pre-number activities",
