@@ -13,8 +13,8 @@ android {
         applicationId = "ke.smartlearn.cbc"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.3-parent-dashboard"
+        versionCode = 5
+        versionName = "1.4-grade1-math-lessons"
     }
 
     buildFeatures { compose = true }
